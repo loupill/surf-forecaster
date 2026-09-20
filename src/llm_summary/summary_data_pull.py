@@ -34,8 +34,11 @@ def get_data():
         , wind_speed_mph 
         , wind_direction_cardinal
         , surf_score
-    from gold.scored_forecasts
-    where retrieved_at = (select max(retrieved_at) from gold.scored_forecasts)
+        , closest_match_rating
+        , closest_match_comment
+    from gold.forecast_nearest_neighbors
+    where date(retrieved_at) = (select max(date(retrieved_at)) from gold.scored_forecasts)
+        and date(forecast_time) > current_date
     """
 
     engine = get_engine()
