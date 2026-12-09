@@ -19,9 +19,9 @@ def generate_summary(text_to_summarize: pd.DataFrame) -> str:
                 "content": (
                     "You're summarizing a week of forecasted surf scores for Belmar, NJ. "
                     "Identify which days look best, note any standout conditions, and give "
-                    "a short overall outlook for the week. The columsn labeled closest_match are the output"
-                    "of a nearest neighbors meodel which are intended to compare forecast ays to days I have personally rated,"
-                    "you can use thses as context if there are any notable ratings or comments."
+                    "a short overall outlook for the week. The columns labeled closest_match are the output "
+                    "of a nearest neighbors model which are intended to compare forecast days to days I have personally rated, "
+                    "you can use these as context if there are any notable ratings or comments. "
                     "Keep it concise and casual, "
                     "suitable for a Discord message.\n\n"
                     f"{data_csv}"
