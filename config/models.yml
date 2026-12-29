@@ -1,9 +1,56 @@
 nearest_neighbors:
+  # Direction is represented by its sin/cos components only.
   feature_cols: ['wave_height_ft', 'swell_wave_height_ft',
      'wind_wave_height_ft', 'swell_ratio', 'swell_wave_period_s',
-     'wave_period_s', 'swell_wave_direction_deg', 'swell_wave_dir_sin',
-     'swell_wave_dir_cos', 'wave_direction_deg', 'wave_dir_sin',
-     'wave_dir_cos', 'height', 'tide_change_ft', 'temperature_f',
-     'wind_speed_mph', 'wind_gusts_mph', 'wind_direction_deg',
+     'wave_period_s', 'swell_wave_dir_sin', 'swell_wave_dir_cos',
+     'wave_dir_sin', 'wave_dir_cos', 'height', 'tide_change_ft',
+     'temperature_f', 'wind_speed_mph', 'wind_gusts_mph',
      'wind_dir_sin', 'wind_dir_cos']
   reference_cols: ['forecast_time', 'forecast_date', 'time_block', 'rating', 'comment', 'surf_score']
+  n_neighbors: 3
+
+  # Raw unit columns 
+  display_cols: ['wave_height_ft', 'swell_wave_height_ft', 'swell_wave_period_s',
+     'swell_wave_direction_deg', 'wind_speed_mph', 'wind_direction_deg',
+     'height', 'tide_change_ft', 'temperature_f']
+
+  # Each feature_col must belong to exactly one group
+  feature_groups:
+    wave_size:
+      features: ['wave_height_ft', 'swell_wave_height_ft', 'wind_wave_height_ft', 'swell_ratio']
+      display: wave_height_ft
+      unit: ft
+    swell_period:
+      features: ['swell_wave_period_s', 'wave_period_s']
+      display: swell_wave_period_s
+      unit: s
+    swell_direction:
+      features: ['swell_wave_dir_sin', 'swell_wave_dir_cos', 'wave_dir_sin', 'wave_dir_cos']
+      display: swell_wave_direction_deg
+      unit: deg
+      circular: true
+    wind:
+      features: ['wind_speed_mph', 'wind_gusts_mph']
+      display: wind_speed_mph
+      unit: mph
+    wind_direction:
+      features: ['wind_dir_sin', 'wind_dir_cos']
+      display: wind_direction_deg
+      unit: deg
+      circular: true
+    tide:
+      features: ['height', 'tide_change_ft']
+      display: height
+      unit: ft
+    temperature:
+      features: ['temperature_f']
+      display: temperature_f
+      unit: F
+
+  # RMS standardized gap thresholds for labeling a group
+  similarity_thresholds:
+    very_similar: 0.25
+    similar: 0.75
+
+  # rated pairs closer than this many days apart are ignored
+  reference_exclusion_days: 3
